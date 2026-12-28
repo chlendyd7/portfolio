@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitLab 전환 · Planning 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../planning/">← Planning 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">GitLab 전환</p>
+      <h1>SVN을 유지하며 GitLab 이관을 시험하다</h1>
+      <p class="lede">팀이 계속 SVN을 쓰는 상황에서 별도 공간으로 현재 코드를 옮겼습니다. 단방향 미러링 뒤에는 GitLab Runner를 붙여 개발 서버 소스 동기화를 시험했습니다.</p>
+      <p class="meta">사내 제조 시스템 · 전환 기획 및 시험 이관 단독 진행</p>
+    </header>
+    <section class="case-section">
+      <h2>업무 흐름</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/gitlab-migration.svg" aria-label="흐름도 크게 보기">
+          <img src="../assets/case-diagrams/gitlab-migration.svg" width="660" height="225" alt="SVN 원본 → GitLab 미러 → main 반영 시 개발 소스 동기화.">
+        </a>
+        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/gitlab-migration.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-note">SVN 원본 → GitLab 미러 → main 반영 시 개발 소스 동기화.</p>
+    </section>
+    <section class="case-section">
+      <h2>전환 계획과 과도기 판단</h2>
+      <p>사전 점검, 시험 이관, 사용자 교육, 운영 전환, 안정화의 순서로 계획했습니다. 팀 작업의 변경을 미루고 별도 환경에서 미러링을 점검했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>시험 이관 중 조치</h2>
+      <p>폐쇄망에서 빌드에 필요한 패키지가 파일 제외 규칙에 걸린 것을 발견해 범위를 좁혔습니다. 초기 Runner 인증 오류를 수정한 뒤 테스트 푸시에서 파이프라인 성공을 확인했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 범위</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">시험 이관</th><td>저장소 5개를 GitLab 내 폴더 5개로 구성</td></tr>
+          <tr><th scope="row">CI</th><td>main 푸시 테스트에서 파이프라인 성공 확인</td></tr>
+          <tr><th scope="row">범위</th><td>개발 서버 소스 동기화까지. 팀 전환·운영 배포 전</td></tr>
+        </tbody>
+      </table>
+      <p class="case-note"><a href="../planning/planning.pdf#page=5">기존 기획 포트폴리오 자료 보기</a></p>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../planning/">← Planning 사례 목록</a>
+    <a href="../teams-app-migration/">다음 사례 · Teams 앱 전환 →</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 개발 하네스 · AI Engineering 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../ai/">← AI Engineering 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">AI 개발 하네스</p>
+      <h1>AI 작업 전 규칙 확인과 파일별 검수</h1>
+      <p class="lede">AI가 기존 코드의 규칙 위반을 따라 하거나, 문서에 남긴 규칙을 다시 확인하지 않고 수정하는 문제가 있었습니다. 수정 전 확인과 수정 후 대조를 작업 절차에 연결했습니다.</p>
+      <p class="meta">사내 개발 운영 · AI 작업 규칙과 검수 절차 구성</p>
+    </header>
+    <section class="case-section">
+      <h2>실행 흐름</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/ai-work-harness.svg" aria-label="흐름도 크게 보기">
+          <img src="../assets/case-diagrams/ai-work-harness.svg" width="660" height="225" alt="규칙 확인 → 승인 범위에 맞춰 수정 → 파일별 변경 내용 대조.">
+        </a>
+        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/ai-work-harness.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-note">규칙 확인 → 승인 범위에 맞춰 수정 → 파일별 변경 내용 대조.</p>
+    </section>
+    <section class="case-section">
+      <h2>규칙을 사용할 곳에 배치</h2>
+      <p>공통 원칙, 프로젝트 규칙, 파일 유형별 체크리스트로 나눴습니다. 개발 작업 전에 해당 규칙을 다시 읽도록 안내를 보강했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>실제 확인이 가능한 검수</h2>
+      <p>파일마다 적용한 규칙과 변경 사항을 대조할 수 있게 했습니다. 개선 이후 정해진 체크리스트로 작업한 사례를 기록했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 범위</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">확인된 결과</th><td>반복 위반을 발견한 기록과 개편 절차를 적용한 사례</td></tr>
+          <tr><th scope="row">측정 조건</th><td>전체 위반 빈도나 재작업 시간의 전후 비교 자료는 미확보</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../ai/">← AI Engineering 사례 목록</a>
+    <a href="../ai-office/">다음 사례 · AI Office →</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click-CEO · Backend 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../backend/">← Backend 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">Click-CEO</p>
+      <h1>주문 매칭과 Redis 조회 병목 개선</h1>
+      <p class="lede">실시간 주식 시뮬레이션의 주문 매칭은 한 스레드에 몰려 있었고, 스케줄러는 Redis를 개별 조회했습니다. 각각 병렬 처리와 일괄 조회로 개선했습니다.</p>
+      <p class="meta">2026.02–04 · 6인 팀장 · 백엔드·인프라 · Spring Boot · Redis · k6</p>
+    </header>
+    <section class="case-section">
+      <h2>주문 매칭 병렬화</h2>
+      <p>서로 다른 종목의 주문을 종목별 전용 스레드에 분배했습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/click-matching.svg" aria-label="주문 매칭 병렬화 도식 크게 보기">
+          <img src="../assets/backend-diagrams/click-matching.svg" width="660" height="352" alt="종목으로 분류된 주문은 종목별 전용 스레드에서 각각 매칭합니다.">
+        </a>
+        <figcaption><span>로직 개념도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/click-matching.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>Redis 일괄 조회</h2>
+      <p>스케줄러가 반복하던 개별 조회를 executePipelined와 HMGET을 사용해 묶었습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/click-redis.svg" aria-label="Redis 일괄 조회 도식 크게 보기">
+          <img src="../assets/backend-diagrams/click-redis.svg" width="660" height="380" alt="개별 요청을 반복하던 경로를 파이프라인과 HMGET 일괄 조회로 전환했습니다." loading="lazy">
+        </a>
+        <figcaption><span>로직 개념도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/click-redis.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>서비스 실행 화면</h2>
+      <figure class="case-evidence">
+        <a href="../assets/backend-evidence/click-ceo-local.webp">
+          <img src="../assets/backend-evidence/click-ceo-local.webp" width="1280" height="800" loading="lazy" alt="Click-CEO의 로그인과 게스트 모드가 보이는 서비스 시작 화면">
+        </a>
+        <figcaption>프로젝트 프런트엔드를 로컬에서 실행해 캡처한 시작 화면입니다.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 자료</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">측정 항목</th><th scope="col">개선 전</th><th scope="col">개선 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">WebSocket 연결 실패율 · 매칭 병렬화</th><td>43.98%</td><td>0%</td></tr>
+          <tr><th scope="row">Redis 왕복 · 스케줄러 일괄 조회</th><td>초당 6,000회</td><td>초당 6회</td></tr>
+        </tbody>
+      </table>
+      <p class="case-note">수치는 프로젝트 환경의 개선 전후 기록입니다. 링크의 테스트 코드는 연결 실패와 첫 메시지 수신을 어떻게 측정하도록 작성했는지 보여줍니다.</p>
+      <p><a href="https://github.com/chlendyd7/Click-CEO/blob/c17d0ea121e0062a37d167143f313752efc46bc7/k6-tests/tests/orderbook-ws.js">k6 WebSocket 테스트 코드 보기</a></p>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../backend/">← Backend 사례 목록</a>
+    <a href="../aegiya-backend/">다음 사례 · 애기야가자 →</a>
+  </footer>
+</body>
+</html>

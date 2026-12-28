@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Office · AI Engineering 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+  <style>
+    .review-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); width: min(100%, 760px); margin: .85rem 0 0; gap: .75rem; }
+    .review-findings div { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+    .review-findings dt { font-weight: 750; }
+    .review-findings dd { margin: .35rem 0 0; color: var(--muted); }
+    .review-gate { width: min(100%, 760px); border-left: 2px solid var(--ink); margin: .85rem 0; padding: .45rem .9rem; background: var(--wash); }
+    .review-evidence { margin-top: 1rem; }
+    .review-evidence summary { cursor: pointer; width: fit-content; font-weight: 650; }
+  </style>
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../ai/">← AI Engineering 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">AI Office</p>
+      <h1>리뷰 모델이 높게 평가한 허위 수치를 잡아내다</h1>
+      <p class="lede">자기소개서 작성·리뷰 도구를 시험하다가 모델이 만들어낸 수치가 오히려 좋은 평가를 받는 문제를 발견했습니다.</p>
+      <p class="meta">개인 프로젝트 · 설계·개발·검증</p>
+    </header>
+
+    <section class="case-section" aria-labelledby="failure">
+      <h2 id="failure">리뷰가 놓친 두 가지</h2>
+      <p>입력은 한 줄이었고 글자 수 제한은 500자였습니다.</p>
+      <dl class="review-findings">
+        <div>
+          <dt>입력에 없던 수치</dt>
+          <dd>작성 모델이 로그 용량과 처리시간 단축률을 만들어냈고, 리뷰 모델은 수치가 구체적이라며 높게 평가했습니다.</dd>
+        </div>
+        <div>
+          <dt>527자에 분량 점수 8점</dt>
+          <dd>작성 결과가 제한을 27자 넘겼는데도 리뷰 모델은 분량 항목에 8점을 줬습니다.</dd>
+        </div>
+      </dl>
+      <p class="case-note">당시 시험 기록 요약</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="review">
+      <h2 id="review">리뷰 단계에 코드 검사를 추가</h2>
+      <p>모델은 글의 적합성을 평가하고, 코드는 입력에 없는 수치·영문 용어와 글자 수 제한을 검사하도록 역할을 나눴습니다.</p>
+      <div class="review-gate"><strong>리뷰 통과 조건</strong> · 모델 점수가 기준 이상이고 코드 검사에서 차단할 항목이 없어야 합니다.</div>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/ai-office.svg" aria-label="리뷰 흐름도 크게 보기">
+          <img src="../assets/case-diagrams/ai-office.svg" width="660" height="225" alt="초안 작성 뒤 리뷰에서 모델 채점과 원문 대조를 수행하고 사람의 결정 단계로 넘어가는 흐름">
+        </a>
+        <figcaption><span>리뷰 통과와 결과 확정은 별도 판정입니다.</span><a href="../assets/case-diagrams/ai-office.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="retest">
+      <h2 id="retest">같은 입력으로 다시 실행</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">비교 항목</th><th scope="col">검사 전</th><th scope="col">검사 적용 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">입력에 없던 수치</th><td>작성 결과에 포함</td><td>재시험에서 사라짐</td></tr>
+          <tr><th scope="row">라운드별 점수</th><td>4.2 → 7.55 → 7.65</td><td>2.25 → 2.4 → 3.9</td></tr>
+        </tbody>
+      </table>
+      <p class="case-note">재시험에서는 입력의 구체성이 부족한 만큼 점수도 낮아졌습니다. 개인 로컬 환경에서 같은 입력을 비교한 기록입니다.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="decision">
+      <h2 id="decision">결과 확정은 사람이</h2>
+      <p>리뷰가 끝난 결과는 승인, 수정 요청, 반려 중 하나를 선택해야 확정됩니다.</p>
+      <figure class="case-evidence">
+        <a href="../assets/ai-office-loop.png" aria-label="사람의 결정 화면 크게 보기">
+          <img src="../assets/ai-office-loop.png" width="1440" height="900" alt="작성·리뷰가 끝나고 사람의 결정을 기다리는 AI Office 화면" loading="lazy">
+        </a>
+        <figcaption>AI Office 실행 화면 · 사람의 결정 대기</figcaption>
+      </figure>
+      <details class="review-evidence">
+        <summary>운영 콘솔 화면 보기</summary>
+        <figure class="case-evidence">
+          <a href="../assets/ai-office-ops.png" aria-label="운영 콘솔 크게 보기">
+            <img src="../assets/ai-office-ops.png" width="1440" height="900" alt="모델 호출과 비용, 검토 결과가 표시된 AI Office 운영 콘솔" loading="lazy">
+          </a>
+          <figcaption>가짜 모델로 실행한 시뮬레이션 화면입니다. 재시험 표에는 당시 실제 모델 실행 기록을 사용했습니다.</figcaption>
+        </figure>
+      </details>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../ai/">← AI Engineering 사례 목록</a>
+    <a href="../ontology-mcp/">다음 사례 · Ontology–MCP →</a>
+  </footer>
+</body>
+</html>

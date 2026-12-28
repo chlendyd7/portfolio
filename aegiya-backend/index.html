@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>애기야가자 · Backend 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../backend/">← Backend 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">애기야가자</p>
+      <h1>이벤트 페이지 조회 성능 개선</h1>
+      <p class="lede">이벤트가 열릴 때 메인·이벤트 페이지 응답이 밀렸습니다. 로그와 쿼리로 반복 조회를 확인하고 ORM과 캐시 경로를 손봤습니다.</p>
+      <p class="meta">2023.11–2024.08 · 백엔드 개발·운영 · Django · Redis · Celery</p>
+    </header>
+    <section class="case-section">
+      <h2>조회 경로</h2>
+      <p>반복 조회는 Redis 캐시에서 처리하고, DB로 가는 쿼리의 N+1을 개선했습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/aegiya-cache.svg" aria-label="조회 경로 도식 크게 보기">
+          <img src="../assets/backend-diagrams/aegiya-cache.svg" width="660" height="348" alt="조회 경로 개념도. 캐시 적중 시 결과를 재사용하고, 미스 시 DB를 조회한 뒤 응답합니다.">
+        </a>
+        <figcaption><span>로직 개념도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/aegiya-cache.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>알림·외부 연동</h2>
+      <p>알림과 외부 연동 작업을 Redis·Celery 워커로 분리했습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/aegiya-queue.svg" aria-label="알림·외부 연동 도식 크게 보기">
+          <img src="../assets/backend-diagrams/aegiya-queue.svg" width="660" height="226" alt="요청 처리 중 분리한 작업이 Redis 큐에 들어가고 Celery 워커가 비동기로 처리합니다." loading="lazy">
+        </a>
+        <figcaption><span>로직 개념도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/aegiya-queue.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>공개 앱 화면</h2>
+      <p>현재 공개된 앱에서 볼 수 있는 장소 탐색과 특가 상품 화면입니다.</p>
+      <div class="case-evidence case-evidence-phones">
+        <figure>
+          <a href="../assets/backend-evidence/aegiya-places.webp">
+            <img src="../assets/backend-evidence/aegiya-places.webp" width="333" height="592" loading="lazy" alt="애기야가자 앱의 지도 기반 장소 탐색 화면">
+          </a>
+          <figcaption>지도에서 주변 장소 탐색</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/backend-evidence/aegiya-offers.webp">
+            <img src="../assets/backend-evidence/aegiya-offers.webp" width="333" height="592" loading="lazy" alt="애기야가자 앱의 티켓·숙박 특가 목록 화면">
+          </a>
+          <figcaption>티켓·숙박 특가 목록</figcaption>
+        </figure>
+      </div>
+      <p class="case-note"><a href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.basern">Google Play 공식 앱 소개 이미지</a></p>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 자료</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">측정 항목</th><th scope="col">개선 전</th><th scope="col">개선 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">API 응답 시간</th><td>800ms</td><td>300ms</td></tr>
+          <tr><th scope="row">캐시 대상 조회 시간</th><td>129ms</td><td>24ms</td></tr>
+        </tbody>
+      </table>
+      <p class="case-note">서비스 개선 전후 기록입니다. 트래픽 조건과 구간별 응답시간 분포는 확인이 남아 있습니다.</p>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../backend/">← Backend 사례 목록</a>
+    <a href="../manufacturing-mes/">다음 사례 · 제조 MES →</a>
+  </footer>
+</body>
+</html>

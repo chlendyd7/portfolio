@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제조 MES · Backend 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../backend/">← Backend 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">제조 MES</p>
+      <h1>제조 MES 현장 점검과 데이터 연동</h1>
+      <p class="lede">생산 라인을 가동해야만 현장 프로그램의 연동 상태를 확인할 수 있었습니다. 현장 화면에 소켓 연결 표시와 프린터 테스트를 추가했습니다.</p>
+      <p class="meta">현대위아 개발 매니저 · MES 개발·운영 · Java · C# · PostgreSQL</p>
+    </header>
+    <section class="case-section">
+      <h2>현장 점검 흐름</h2>
+      <p>생산 라인 구동에 의존하던 점검에 소켓 상태 확인과 프린터 시험을 추가했습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/mes-line.svg" aria-label="현장 점검 흐름 도식 크게 보기">
+          <img src="../assets/backend-diagrams/mes-line.svg" width="660" height="390" alt="기존에는 라인 구동 중 설비 연동을 확인했습니다. 개선 후에는 현장 프로그램에서 소켓 연결과 프린터 기능을 각각 점검할 수 있습니다.">
+        </a>
+        <figcaption><span>공개용 흐름도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/mes-line.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>생산·재고 데이터 연동</h2>
+      <p>배치, 프로시저, DB 연동으로 실적과 재고 데이터를 처리했습니다. 운반구 조회에는 인덱스를 적용하고, 반복되는 로직은 공통 함수로 분리했습니다.</p>
+      <figure class="case-diagram">
+        <a href="../assets/backend-diagrams/mes-erp.svg" aria-label="생산·재고 데이터 연동 도식 크게 보기">
+          <img src="../assets/backend-diagrams/mes-erp.svg" width="660" height="236" alt="PLC, 제조 MES, ERP로 이어지는 데이터 연동을 공개용으로 단순화한 도식입니다." loading="lazy">
+        </a>
+        <figcaption><span>공개용 흐름도 · 클릭해서 확대</span><a href="../assets/backend-diagrams/mes-erp.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>현업 분석 산출물</h2>
+      <p>입고 검사에서 정상·불량 자재가 어떻게 나뉘는지 정리한 당시 작업 노트입니다.</p>
+      <div class="case-evidence">
+        <figure>
+          <a href="../assets/backend-evidence/mes-process-notes.webp">
+            <img src="../assets/backend-evidence/mes-process-notes.webp" width="1600" height="1200" loading="lazy" alt="입고 검사에서 정상 자재와 불량 자재를 나누고 불량을 반송하는 흐름을 손으로 그린 작업 노트">
+          </a>
+          <figcaption>기존 포트폴리오에 수록한 입고·불량 반송 분석 스케치</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>확인 자료</h2>
+      <p class="case-note">현장 화면의 점검 기능과 연동 개선을 정리했습니다. 점검 시간의 전후 수치는 별도로 기록돼 있지 않습니다.</p>
+      <p><a href="../mes/mes.pdf">기존 MES 포트폴리오 PDF 열기</a></p>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../backend/">← Backend 사례 목록</a>
+    <a href="../click-ceo/">다음 사례 · Click-CEO →</a>
+  </footer>
+</body>
+</html>

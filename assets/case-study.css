@@ -1,0 +1,51 @@
+body.case-study,
+body.case-index {
+  --paper: #fff;
+  --ink: #24262a;
+  --muted: #51565f;
+  --line: #dedee0;
+  --accent: #282b31;
+  --wash: #f3f3f3;
+}
+body.case-index .experience-card { border-radius: 7px; }
+body.case-index .experience-card-link:hover { background: #f7f7f7; }
+body.case-index .experience-card .experience-result { border-radius: 4px; }
+.case-shell { width: min(930px, calc(100% - 3rem)); margin-inline: auto; }
+.case-header { border-bottom: 1px solid var(--line); }
+.case-header .case-shell,
+.case-footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding-block: .9rem; }
+.case-header a, .case-footer a { font-size: .93rem; font-weight: 700; }
+.case-intro { padding-block: clamp(2rem, 5vw, 3.85rem) 1.15rem; }
+.case-intro .eyebrow { font-size: .87rem; letter-spacing: 0; color: var(--muted); }
+.case-intro h1 { max-width: 24ch; font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -.055em; }
+.case-intro .lede { max-width: 71ch; font-size: 1.04rem; }
+.case-intro .meta { margin-top: .65rem; font-size: .9rem; }
+.case-section { margin-block: 2.6rem; }
+.case-section h2 { margin-bottom: .6rem; font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+.case-section > p { color: var(--muted); max-width: 74ch; }
+.case-diagram { display: grid; justify-items: start; margin: .8rem 0 0; }
+.case-diagram > a { display: block; width: min(100%, 760px); }
+.case-diagram img { width: 100%; max-width: 760px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.case-diagram figcaption { width: min(100%, 760px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; font-size: .9rem; }
+.case-diagram figcaption a { white-space: nowrap; }
+.case-results { margin-top: .8rem; width: min(100%, 760px); }
+.case-results th, .case-results td { border-bottom: 1px solid var(--line); }
+.case-results thead th { background: #f3f3f3; }
+.case-results tbody th { font-weight: 600; }
+.case-results tbody td { font-variant-numeric: tabular-nums; }
+.case-section .case-note { margin-top: .65rem; font-size: .88rem; }
+.case-footer { margin-top: 2rem; border-top: 1px solid var(--line); }
+@media (max-width: 620px) {
+  .case-shell { width: calc(100% - 2rem); }
+  .case-intro h1 { font-size: clamp(1.85rem, 7vw, 2.6rem); }
+  .case-section { margin-block: 2rem; }
+}
+
+
+.case-evidence { width: min(100%, 760px); margin-top: .9rem; }
+.case-evidence figure { min-width: 0; margin: 0; }
+.case-evidence a { display: block; }
+.case-evidence img { width: 100%; border-radius: 6px; }
+.case-evidence-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: clamp(.65rem, 2vw, 1.1rem); }
+
+figure.case-evidence + figure.case-evidence { margin-top: 1.25rem; }

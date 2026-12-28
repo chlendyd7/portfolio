@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>백엔드 개발·운영 · 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-index">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../resume/">← 경력기술서</a>
+      <nav aria-label="포트폴리오 분야">
+        <a href="../backend/" aria-current="page">Backend</a>
+        <a href="../ai/">AI Engineering</a>
+        <a href="../planning/">Planning</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="hero career-hero">
+      <p class="eyebrow">Backend</p>
+      <h1>백엔드 개발·운영</h1>
+      <p class="lede">상용 서비스와 제조 현장의 백엔드 개발·운영 경험입니다.</p>
+    </header>
+    <section class="cards experience-cards" aria-label="Backend 경험">
+      <a class="card experience-card experience-card-link" href="../aegiya-backend/">
+        <header>
+          <p class="eyebrow">애기야가자</p>
+          <h2>위치 기반 커머스 백엔드 개발·운영</h2>
+          <p class="experience-role">2023.11–2024.08 · 백엔드 개발</p>
+        </header>
+        <p>ORM N+1을 개선하고 반복 조회에 Redis 캐시를 적용했습니다. 알림과 외부 연동은 Redis·Celery 워커로 분리했습니다.</p>
+        <p class="experience-result">API 응답 800ms → 300ms · 캐시 대상 조회 129ms → 24ms</p>
+        <span class="action">애기야가자 상세 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card experience-card experience-card-link" href="../manufacturing-mes/">
+        <header>
+          <p class="eyebrow">제조 MES</p>
+          <h2>생산 시스템 연동과 운영 개선</h2>
+          <p class="experience-role">2026.04– · 개발·운영</p>
+        </header>
+        <p>ERP·PLC 연동과 생산·재고 데이터 처리를 개선했습니다. 조회 지연에는 인덱스를 적용하고, 공통 로직을 Java 함수로 분리했습니다.</p>
+        <p class="experience-result">생산·재고 데이터 연동 개선 · 공통 로직 재사용</p>
+        <span class="action">제조 MES 상세 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card experience-card experience-card-link" href="../click-ceo/">
+        <header>
+          <p class="eyebrow">Click-CEO</p>
+          <h2>실시간 주문 처리 병목 개선</h2>
+          <p class="experience-role">2026.02–04 · 6인 팀장 · 백엔드·인프라</p>
+        </header>
+        <p>종목별로 매칭을 병렬화하고, 스케줄러의 Redis 개별 조회를 일괄 조회로 전환했습니다.</p>
+        <p class="experience-result">연결 실패율 43.98% → 0% · 초당 Redis 왕복 6,000회 → 6회</p>
+        <span class="action">Click-CEO 상세 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

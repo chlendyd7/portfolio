@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Studio · AI Engineering 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../ai/">← AI Engineering 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">Agentic Studio</p>
+      <h1>멀티 에이전트 실행과 관측을 분리하다</h1>
+      <p class="lede">코드 생성·수정·요약을 한 에이전트에서 처리하면 어떤 단계에서 실패했는지 찾기 어려웠습니다. 역할별 실행 상태와 실패 지점을 따로 볼 수 있는 구조를 만들었습니다.</p>
+      <p class="meta">사내 PoC · 설계·구현 · 워크숍 발표</p>
+    </header>
+    <section class="case-section">
+      <h2>실행 흐름</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/agentic-studio.svg" aria-label="흐름도 크게 보기">
+          <img src="../assets/case-diagrams/agentic-studio.svg" width="660" height="225" alt="생성 → 수정 → 요약. 공통 추적 지점에서 에이전트별 실행 정보를 기록했습니다.">
+        </a>
+        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/agentic-studio.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-note">생성 → 수정 → 요약. 공통 추적 지점에서 에이전트별 실행 정보를 기록했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>실행과 연동</h2>
+      <p>LangGraph에서 코드 생성·수정·요약 노드를 분리했습니다. MCP 도구의 이름·설명·입출력 범위를 명세해 에이전트가 필요한 도구를 고르게 하고, 인증과 사용자 권한 검증은 서버에 두었습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>관측과 범위 판단</h2>
+      <p>실행마다 에이전트·모델·지연·성공 여부·입출력 문자 수를 기록했습니다. 문자 수는 토큰 추정에 썼고, 추적 저장이 실패해도 생성 요청은 진행하도록 분리했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 범위</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">검증·공유</th><td>제조 시스템 1개를 로컬에서 검증하고 사내 워크숍에서 발표</td></tr>
+          <tr><th scope="row">진행 상태</th><td>코드 생성·배포·권한·보안까지 하나로 다루기에는 범위가 커 PoC 이후 중단</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../ai/">← AI Engineering 사례 목록</a>
+    <a href="../ai-work-harness/">다음 사례 · AI 개발 하네스 →</a>
+  </footer>
+</body>
+</html>

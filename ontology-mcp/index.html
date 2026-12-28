@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontology–MCP · AI Engineering 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="case-header">
+    <div class="case-shell">
+      <a class="brand" href="../ai/">← AI Engineering 사례 목록</a>
+      <a href="../resume/">경력기술서</a>
+    </div>
+  </header>
+  <main class="case-shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">Ontology–MCP</p>
+      <h1>업무 용어를 연결해 제조 데이터 조회를 검증하다</h1>
+      <p class="lede">DB에 연결해도 AI가 비슷한 테이블 중 하나를 고르거나 외래 키 없는 조인의 업무 의미를 해석하기 어려웠습니다. 업무 용어와 관계 후보를 함께 검색하는 흐름을 시험했습니다.</p>
+      <p class="meta">사내 PoC · 오픈소스 도구 구성·연동·검증</p>
+    </header>
+    <section class="case-section">
+      <h2>실행 흐름</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/ontology-mcp.svg" aria-label="흐름도 크게 보기">
+          <img src="../assets/case-diagrams/ontology-mcp.svg" width="660" height="225" alt="업무 의미 검색 → SQL 생성 → 개발 DB에서 읽기 전용 실행.">
+        </a>
+        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/ontology-mcp.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-note">업무 의미 검색 → SQL 생성 → 개발 DB에서 읽기 전용 실행.</p>
+    </section>
+    <section class="case-section">
+      <h2>구성 방법</h2>
+      <p>개발 DB의 메타데이터에서 업무 용어와 관계 후보를 만들어 별도 저장소에 두고 기존 MCP 도구를 연결했습니다. 원본에는 읽기 전용 조회와 실행 시간 제한을 적용했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>대표 질의와 한계</h2>
+      <p>재고를 단위별로 집계하는 대표 질문에서 실제 결과 행 반환을 확인했습니다. 생산일 집계에서는 AI가 교대 기준을 놓쳤습니다. 고정 업무에는 검증된 도구를, 탐색에는 업무 의미 검색을 쓰는 구조를 제안했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>실행 화면</h2>
+      <figure class="case-evidence">
+        <a href="../assets/case-evidence/ontology-discovery.png" aria-label="실행 화면 크게 보기">
+          <img src="../assets/case-evidence/ontology-discovery.png" width="1600" height="900" alt="로컬 PoC의 용어 검색 화면. 내부 데이터나 조회 결과가 표시되지 않은 상태입니다." loading="lazy">
+        </a>
+        <figcaption>로컬 PoC의 용어 검색 화면. 내부 데이터나 조회 결과가 표시되지 않은 상태입니다.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section">
+      <h2>결과와 확인 범위</h2>
+      <table class="case-results">
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">확인 범위</th><td>질문 → 의미 검색 → SQL → 개발 DB 결과 행 반환</td></tr>
+          <tr><th scope="row">적용 상태</th><td>PoC 완료. 운영 적용 및 질의 정확도 정량 평가 전</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="case-shell case-footer">
+    <a href="../ai/">← AI Engineering 사례 목록</a>
+    <a href="../agentic-studio/">다음 사례 · Agentic Studio →</a>
+  </footer>
+</body>
+</html>
