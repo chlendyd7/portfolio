@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-labelledby="t d"><title id="t">AS-IS와 TO-BE 흐름 비교</title><desc id="d">AS-IS는 개발자가 SVN 중앙 저장소에 올리고 빌드와 배포를 수작업으로 합니다. TO-BE는 SVN 원본을 GitLab으로 단방향 미러링하고, main 반영 시 개발 서버 소스를 동기화합니다. 빌드·테스트·배포 자동화는 미구현입니다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#34373d"/></marker></defs>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, system-ui, sans-serif" stroke="#34373d" stroke-width="1.5" fill="none">
+<text x="12" y="30" font-size="15" font-weight="700" fill="#51565f" stroke="none">AS-IS · SVN</text>
+<rect x="12" y="42" width="170" height="64" rx="4" fill="#f4f4f2"/><text x="26" y="70" font-size="19" fill="#34373d" stroke="none">개발자</text><text x="26" y="92" font-size="14" fill="#51565f" stroke="none">커밋·병합</text>
+<rect x="246" y="42" width="170" height="64" rx="4" fill="#f4f4f2"/><text x="260" y="70" font-size="19" fill="#34373d" stroke="none">SVN 중앙 저장소</text><text x="260" y="92" font-size="14" fill="#51565f" stroke="none">리뷰·승인 기능 없음</text>
+<rect x="480" y="42" width="168" height="64" rx="4" fill="#f4f4f2"/><text x="494" y="70" font-size="19" fill="#34373d" stroke="none">빌드·배포</text><text x="494" y="92" font-size="14" fill="#51565f" stroke="none">수작업</text>
+<path d="M182 74 H244" marker-end="url(#a)"/><path d="M416 74 H478" marker-end="url(#a)"/>
+<line x1="12" y1="138" x2="648" y2="138" stroke="#dedee0"/>
+<text x="12" y="166" font-size="15" font-weight="700" fill="#34373d" stroke="none">TO-BE · GitLab</text>
+<rect x="12" y="180" width="140" height="64" rx="4" fill="#f4f4f2"/><text x="26" y="208" font-size="19" fill="#34373d" stroke="none">SVN 원본</text><text x="26" y="230" font-size="14" fill="#51565f" stroke="none">팀 작업 유지</text>
+<rect x="190" y="180" width="140" height="64" rx="4" fill="#f4f4f2"/><text x="204" y="208" font-size="19" fill="#34373d" stroke="none">GitLab</text><text x="204" y="230" font-size="14" fill="#51565f" stroke="none">단방향 미러</text>
+<rect x="368" y="180" width="130" height="64" rx="4" fill="#f4f4f2"/><text x="382" y="208" font-size="19" fill="#34373d" stroke="none">main 반영</text><text x="382" y="230" font-size="14" fill="#51565f" stroke="none">Runner 실행</text>
+<rect x="536" y="180" width="112" height="64" rx="4" fill="#f4f4f2"/><text x="548" y="208" font-size="17" fill="#34373d" stroke="none">개발 서버</text><text x="548" y="230" font-size="14" fill="#51565f" stroke="none">소스 동기화</text>
+<path d="M152 212 H188" marker-end="url(#a)"/><path d="M330 212 H366" marker-end="url(#a)"/><path d="M498 212 H534" marker-end="url(#a)"/>
+<rect x="368" y="258" width="280" height="30" rx="4" stroke-dasharray="5 4" stroke="#51565f"/><text x="380" y="278" font-size="14" fill="#51565f" stroke="none">빌드·테스트·배포 자동화 · 미구현</text>
+</g></svg>

@@ -28,7 +28,7 @@
         <a href="../assets/case-diagrams/scada-upgrade.svg" aria-label="흐름도 크게 보기">
           <img src="../assets/case-diagrams/scada-upgrade.svg" width="660" height="225" alt="현업 요구 → 업무 범위·일정 합의 → 핵심 화면 현업 테스트.">
         </a>
-        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/scada-upgrade.excalidraw" download>Excalidraw 원본</a></figcaption>
+        <figcaption><span>개념도</span><a href="../assets/case-diagrams/scada-upgrade.excalidraw" download>Excalidraw 원본</a></figcaption>
       </figure>
       <p class="case-note">현업 요구 → 업무 범위·일정 합의 → 핵심 화면 현업 테스트.</p>
     </section>
@@ -39,6 +39,23 @@
     <section class="case-section">
       <h2>담당과 견적 재확인</h2>
       <p>계측기 설정 담당의 분류가 맞는지 확인해 담당을 정정했습니다. 후속 투자 견적도 업무 규모를 기준으로 재산정을 요청했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>진행현황 추적</h2>
+      <p>항목마다 통신 연결, 태그 등록, 화면 반영, 연동, 검증, 기존 IP 삭제의 여섯 단계를 점검하고 공장·변경 유형별로 합산했습니다. 개발사가 단계 상태를 기입하고 발주사 쪽에서 확인하는 시트입니다.</p>
+      <table class="case-results">
+        <thead><tr><th scope="col">공장 · 변경 유형</th><th scope="col">항목 수</th><th scope="col">12월 3일 진척률</th><th scope="col">12월 4일 판 완료</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1공장 · 신규</th><td>10</td><td>80%</td><td>10</td></tr>
+          <tr><th scope="row">1공장 · 계량기 교체</th><td>12</td><td>83%</td><td>12</td></tr>
+          <tr><th scope="row">1공장 · 복구</th><td>1</td><td>83%</td><td>1</td></tr>
+          <tr><th scope="row">2공장 · 신규</th><td>3</td><td>80%</td><td>3</td></tr>
+          <tr><th scope="row">2공장 · 교체</th><td>2</td><td>80%</td><td>2</td></tr>
+          <tr><th scope="row">3공장 · 신규</th><td>26</td><td>80%</td><td>26</td></tr>
+          <tr><th scope="row">합계</th><td>54</td><td>81%</td><td>54 (기존 IP 삭제 10건 포함)</td></tr>
+        </tbody>
+      </table>
+      <p class="case-note">개발 완료 목표는 12월 4일, 발주사 테스트 시작은 12월 7일로 잡혀 있었습니다. 완료 표시는 개발사가 기입한 값이고, 12월 7일 이후의 테스트 결과는 이 시트에 없습니다.</p>
     </section>
     <section class="case-section">
       <h2>결과와 확인 범위</h2>

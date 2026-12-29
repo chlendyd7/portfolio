@@ -19,38 +19,85 @@
     <header class="case-intro">
       <p class="eyebrow">GitLab 전환</p>
       <h1>SVN을 유지하며 GitLab 이관을 시험하다</h1>
-      <p class="lede">팀이 계속 SVN을 쓰는 상황에서 별도 공간으로 현재 코드를 옮겼습니다. 단방향 미러링 뒤에는 GitLab Runner를 붙여 개발 서버 소스 동기화를 시험했습니다.</p>
-      <p class="meta">사내 제조 시스템 · 전환 기획 및 시험 이관 단독 진행</p>
+      <p class="lede">SVN 중앙집중 구조의 한계를 해소하려고 GitLab 전환을 기획했고, 팀이 SVN을 계속 쓰는 동안 현재 코드를 별도 공간에 단방향으로 옮겨 시험했습니다. 팀 전환 전이며, 확인한 범위는 미러링과 개발 서버 소스 동기화까지입니다.</p>
+      <p class="meta">사내 제조 시스템 · 2026.11– · 전환 기획과 시험 이관 단독 진행</p>
     </header>
     <section class="case-section">
-      <h2>업무 흐름</h2>
-      <figure class="case-diagram">
-        <a href="../assets/case-diagrams/gitlab-migration.svg" aria-label="흐름도 크게 보기">
-          <img src="../assets/case-diagrams/gitlab-migration.svg" width="660" height="225" alt="SVN 원본 → GitLab 미러 → main 반영 시 개발 소스 동기화.">
-        </a>
-        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/gitlab-migration.excalidraw" download>Excalidraw 원본</a></figcaption>
-      </figure>
-      <p class="case-note">SVN 원본 → GitLab 미러 → main 반영 시 개발 소스 동기화.</p>
+      <h2>현황과 제약</h2>
+      <p>팀은 계속 SVN을 쓰는 과도기였고 서버는 폐쇄망이었습니다. 일괄 전환 대신 SVN을 원본으로 두고 Git이 따라가는 단방향 미러링으로 정했고, 과거 이력은 필요 없다고 판단해 현재 코드부터 시작했습니다.</p>
     </section>
     <section class="case-section">
-      <h2>전환 계획과 과도기 판단</h2>
-      <p>사전 점검, 시험 이관, 사용자 교육, 운영 전환, 안정화의 순서로 계획했습니다. 팀 작업의 변경을 미루고 별도 환경에서 미러링을 점검했습니다.</p>
+      <h2>목표: AS-IS → TO-BE</h2>
+      <table class="case-compare">
+        <caption>SVN 중앙집중 구조의 한계 네 가지에 1:1로 대응하는 전환 목표입니다.</caption>
+        <thead><tr><th scope="col">한계</th><th scope="col">AS-IS · SVN</th><th scope="col" class="to-be">TO-BE · GitLab</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">1 협업·병합</th>
+            <td class="as-is" data-label="AS-IS · SVN">중앙집중 구조라 병렬 개발과 병합 부담이 큽니다.</td>
+            <td class="to-be" data-label="TO-BE · GitLab">Git 분산형 저장소<br><span class="tag">계획</span></td>
+          </tr>
+          <tr>
+            <th scope="row">2 리뷰·승인</th>
+            <td class="as-is" data-label="AS-IS · SVN">리뷰·승인 기능이 없어 품질 확인을 수작업에 의존합니다.</td>
+            <td class="to-be" data-label="TO-BE · GitLab">머지리퀘스트<br><span class="tag">계획</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3 빌드·배포 연계</th>
+            <td class="as-is" data-label="AS-IS · SVN">빌드와 배포가 수작업입니다.</td>
+            <td class="to-be" data-label="TO-BE · GitLab">dev 브랜치 반영 시 개발 서버 소스 자동 동기화<br><span class="tag">시험 구현</span><span>빌드·테스트·배포 자동화는 미구현</span></td>
+          </tr>
+          <tr>
+            <th scope="row">4 개발 표준</th>
+            <td class="as-is" data-label="AS-IS · SVN">Git 기반 표준 개발환경에 대응하기 어렵습니다.</td>
+            <td class="to-be" data-label="TO-BE · GitLab">Git 표준 개발환경<br><span class="tag">계획</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="case-chips-label">기대 효과 · 정량 목표 없음</p>
+      <ul class="case-chips"><li>협업 활성화</li><li>배포 자동화</li><li>이력·권한 관리</li><li>개발 표준화</li></ul>
+      <p class="case-takeaway">팀 전환 전이라 협업·리뷰·표준은 목표이고, 시험으로 확인한 것은 1~4 중 3번의 소스 동기화까지입니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>개선안: 시험한 흐름</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/gitlab-migration-flow2.svg" aria-label="시험한 흐름도 크게 보기">
+          <img src="../assets/case-diagrams/gitlab-migration-flow2.svg" width="702" height="131" alt="SVN 원본을 GitLab으로 단방향 미러링하고 dev 브랜치 반영 시 Runner가 개발 서버 소스를 동기화하는 범위까지 시험했습니다. 빌드·테스트·배포 자동화는 미구현입니다.">
+        </a>
+        <figcaption><span>개념도</span><a href="../assets/case-diagrams/gitlab-migration-flow2.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-takeaway">SVN은 그대로 두고, 그 뒤에 GitLab을 붙여 팀의 작업을 건드리지 않는 범위에서 시험했습니다.</p>
+    </section>
+    <section class="case-section">
+      <h2>전환 로드맵과 현재 위치</h2>
+      <figure class="case-diagram">
+        <a href="../assets/case-diagrams/gitlab-migration-roadmap.svg" aria-label="전환 로드맵 크게 보기">
+          <img src="../assets/case-diagrams/gitlab-migration-roadmap.svg" width="656" height="125" alt="사전 진단과 환경 준비, 정책 수립과 테스트 이관, 사용자 교육, 운영 전환, 안정화의 5단계 중 시험 이관이 진행 중인 두 번째 단계 표시.">
+        </a>
+        <figcaption><span>개념도</span><a href="../assets/case-diagrams/gitlab-migration-roadmap.excalidraw" download>Excalidraw 원본</a></figcaption>
+      </figure>
+      <p class="case-takeaway">운영 전환은 야간·주말에 SVN을 읽기전용으로 병행하고 롤백 계획을 두는 것으로 설계했고, 이 단계는 아직 실행 전입니다.</p>
     </section>
     <section class="case-section">
       <h2>시험 이관 중 조치</h2>
-      <p>폐쇄망에서 빌드에 필요한 패키지가 파일 제외 규칙에 걸린 것을 발견해 범위를 좁혔습니다. 초기 Runner 인증 오류를 수정한 뒤 테스트 푸시에서 파이프라인 성공을 확인했습니다.</p>
+      <p>폐쇄망에서 빌드에 필요한 외부 라이브러리 폴더가 파일 제외 규칙에 걸려 빠지던 것을 올리기 전 점검에서 발견해 고쳤습니다. 초기 Runner 인증 오류는 프롬프트를 막고 작업마다 발급되는 토큰을 쓰도록 바꿔 계정 정보를 따로 저장하지 않게 했고, 이후 테스트 푸시에서 파이프라인 성공을 확인했습니다.</p>
+      <p>기획서에서는 자동 배포를 고도화 단계로 분리했지만, 시험 이관 중 소스 동기화에 한해 최소 형태로 앞당겨 구현했습니다.</p>
     </section>
     <section class="case-section">
       <h2>결과와 확인 범위</h2>
       <table class="case-results">
-        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">근거·상태</th></tr></thead>
         <tbody>
-          <tr><th scope="row">시험 이관</th><td>저장소 5개를 GitLab 내 폴더 5개로 구성</td></tr>
-          <tr><th scope="row">CI</th><td>main 푸시 테스트에서 파이프라인 성공 확인</td></tr>
-          <tr><th scope="row">범위</th><td>개발 서버 소스 동기화까지. 팀 전환·운영 배포 전</td></tr>
+          <tr><th scope="row">시험 이관</th><td>저장소 5개를 GitLab 내 폴더 5개로 구성</td><td>구성 확인</td></tr>
+          <tr><th scope="row">CI</th><td>테스트 푸시에서 파이프라인 성공 · 이후 dev 브랜치 기준으로 전환</td><td>본인 확인 · 작업 로그 캡처 없음</td></tr>
+          <tr><th scope="row">범위</th><td>개발 서버 소스 동기화까지</td><td>팀 전환·운영 배포 전</td></tr>
         </tbody>
       </table>
       <p class="case-note"><a href="../planning/planning.pdf#page=5">기존 기획 포트폴리오 자료 보기</a></p>
+    </section>
+    <section class="case-section">
+      <h2>한계와 다음 단계</h2>
+      <p>반영 대상 폴더가 SVN 작업 복사본이자 미러링 스크립트가 커밋하는 폴더를 겸해서, SVN 갱신이 커밋되기 전에 CI 병합이 돌면 충돌할 수 있습니다. 브랜치 분리, 배포 폴더 분리, 환경별 배포 분리 등을 후보로 검토 중이며 아직 적용하지 않았습니다. 업로드 지양 파일 가이드 확인, 작업 스케줄러 등록, 팀 전환일 확정, 새 clone 검증이 남아 있습니다.</p>
     </section>
   </main>
   <footer class="case-shell case-footer">

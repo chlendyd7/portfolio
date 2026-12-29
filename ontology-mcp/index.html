@@ -28,7 +28,7 @@
         <a href="../assets/case-diagrams/ontology-mcp.svg" aria-label="흐름도 크게 보기">
           <img src="../assets/case-diagrams/ontology-mcp.svg" width="660" height="225" alt="업무 의미 검색 → SQL 생성 → 개발 DB에서 읽기 전용 실행.">
         </a>
-        <figcaption><span>개념도 · 클릭해서 확대</span><a href="../assets/case-diagrams/ontology-mcp.excalidraw" download>Excalidraw 원본</a></figcaption>
+        <figcaption><span>개념도</span><a href="../assets/case-diagrams/ontology-mcp.excalidraw" download>Excalidraw 원본</a></figcaption>
       </figure>
       <p class="case-note">업무 의미 검색 → SQL 생성 → 개발 DB에서 읽기 전용 실행.</p>
     </section>
@@ -41,12 +41,24 @@
       <p>재고를 단위별로 집계하는 대표 질문에서 실제 결과 행 반환을 확인했습니다. 생산일 집계에서는 AI가 교대 기준을 놓쳤습니다. 고정 업무에는 검증된 도구를, 탐색에는 업무 의미 검색을 쓰는 구조를 제안했습니다.</p>
     </section>
     <section class="case-section">
-      <h2>실행 화면</h2>
+      <h2>실행 화면과 초기 한계</h2>
       <figure class="case-evidence">
         <a href="../assets/case-evidence/ontology-discovery.png" aria-label="실행 화면 크게 보기">
           <img src="../assets/case-evidence/ontology-discovery.png" width="1600" height="900" alt="로컬 PoC의 용어 검색 화면. 내부 데이터나 조회 결과가 표시되지 않은 상태입니다." loading="lazy">
         </a>
         <figcaption>로컬 PoC의 용어 검색 화면. 내부 데이터나 조회 결과가 표시되지 않은 상태입니다.</figcaption>
+      </figure>
+      <figure class="case-evidence">
+        <a href="../assets/case-evidence/ontology-sample-sql.webp" aria-label="질문에서 SQL 생성 화면 크게 보기">
+          <img src="../assets/case-evidence/ontology-sample-sql.webp" width="668" height="704" alt="영문 샘플 데이터베이스에서 한국어 질문으로 생성한 SQL과 설명이 표시된 채팅 화면" loading="lazy">
+        </a>
+        <figcaption>공개 샘플 데이터베이스로 시험한 질문과 생성 SQL 화면. 사내 데이터가 아닙니다.</figcaption>
+      </figure>
+      <figure class="case-evidence">
+        <a href="../assets/case-evidence/ontology-ko-failure.webp" aria-label="질의 실패 화면 크게 보기">
+          <img src="../assets/case-evidence/ontology-ko-failure.webp" width="1400" height="673" alt="한국어 질문에 쿼리를 만들지 못했다는 영문 안내가 반복되는 채팅 화면" loading="lazy">
+        </a>
+        <figcaption>초기 시험에서 한국어 질문에 쿼리를 만들지 못한 화면. 질문에 테이블이나 지표를 직접 적어야 했습니다.</figcaption>
       </figure>
     </section>
     <section class="case-section">
